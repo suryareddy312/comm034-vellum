@@ -1,0 +1,7 @@
+azure-cosmos==4.17.2
+azure-functions==1.26.0
+azure-identity==1.27.1
+azure-storage-blob==12.31.1
+azure-storage-queue==12.18.2
+duckdb==2.0.1
+Flask==3.1.3
