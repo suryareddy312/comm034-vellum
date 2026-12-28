@@ -38,6 +38,14 @@ resource "azurerm_function_app_flex_consumption" "desk" {
   identity {
     type = "SystemAssigned"
   }
+  # AzureRM strips the empty legacy field on read. Guard the effective value.
+  lifecycle {
+    ignore_changes = [app_settings["AzureWebJobsStorage"]]
+    postcondition {
+      condition     = coalesce(lookup(self.app_settings, "AzureWebJobsStorage", ""), "blank") == "blank"
+      error_message = "Host storage must rely on the configured managed identity."
+    }
+  }
   site_config {
     minimum_tls_version = "1.2"
   }
