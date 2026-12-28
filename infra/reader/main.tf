@@ -42,6 +42,8 @@ resource "azurerm_function_app_flex_consumption" "desk" {
     minimum_tls_version = "1.2"
   }
   app_settings = {
+    # Prefer managed identity over the connection string injected by Flex.
+    AzureWebJobsStorage              = ""
     AzureWebJobsStorage__accountName = var.store.name
     AzureWebJobsStorage__credential  = "managedidentity"
     Work__queueServiceUri            = var.store.queue
