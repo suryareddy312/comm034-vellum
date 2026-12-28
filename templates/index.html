@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% block main %}
+<section id="desk" class="spread">
+<figure><div class="folio micro"><span>Object study</span><span>№ 01</span></div>
+<img alt="Illustration of a cobalt slipware bowl with a band of leaves" src="/static/bowl.svg">
+<figcaption><em>Slipware bowl</em><span>Glazed earthenware</span></figcaption>
+<details><summary>Read the three sample labels</summary>{% for f in samples %}<h3>{{f.name}}</h3><p>{{f.text}}</p>{% endfor %}</details></figure>
+<form id="measure">
+<p class="micro blue">Gallery interpretation</p>
+<h1>Compare labels</h1>
+<p>Choose the draft that fits the wall. Compare vocabulary, sentence openings and rhythm side by side.</p>
+<label class="drop" id="drop"><input id="draft" type="file" accept=".txt,text/plain" multiple>
+<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 19V3m-7 7 7-7 7 7M4 18v7h22v-7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+<strong id="summary">Drop drafts here or choose files</strong><small>1–6 UTF-8 .txt files, up to 128 KiB each</small></label>
+<div class="row tools"><button type="button" class="text" id="sample">Use the three sample labels</button><button class="text" type="button" id="clear" hidden>Clear</button></div>
+<fieldset><legend>Include in comparison</legend><div class="options">
+{% for k,v in [('terms','Word frequency'),('openings','Openings'),('lengths','Sentence lengths')] %}
+<label><input type="checkbox" name="show" value="{{k}}" checked> {{v}}</label>
+{% endfor %}</div></fieldset>
+<div class="row budget"><label for="limit">Label budget</label><span><input type="number" min="1" max="500" id="limit" value="35" required> words</span></div>
+<button class="cta" id="action">Compare drafts <span>→</span></button>
+<p class="status" role="status" id="note"></p>
+<small>Use fictional material. Counts, vocabulary and file names are retained. Only aggregate results appear in the collection.</small>
+</form></section>
+<section id="results" hidden><div class="row"><p class="micro blue">Label desk &nbsp; / &nbsp; Results</p><button class="text" id="back">← Edit selection</button></div>
+<h1>Draft comparison</h1><p id="verdict"></p>
+<div class="matrix" id="matrix"></div>
+<div class="row"><a href="/collection">View the collection →</a><button class="text" id="save">Save results as JSON ↓</button></div>
+</section>{% endblock %}

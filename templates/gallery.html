@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block main %}{% set t=data.totals %}
+<section class="gallery">
+<p class="micro blue">Published editions &nbsp; / &nbsp; Parquet</p>
+<div class="row caption"><h1>Collection</h1><button id="publish" class="cta">Publish edition <span>↻</span></button></div>
+<p>Each distinct text counts once. Publish to include recent drafts, or wait for the scheduled edition.</p>
+<div id="note" role="status"></div>
+<div class="stats">{% for title,v in [('Unique drafts',t.drafts),('Words',t.words),('Sentences',t.sentences),('Words per sentence',t.mean if t.mean is not none else '—')] %}
+<div><div class="micro">{{title}}</div><strong>{{v}}</strong></div>{% endfor %}</div>
+<div class="pair"><article><h2>Label fit</h2><p>{{t.fits}} of {{t.drafts}} drafts meet the collection standard of 35 words.</p>
+{% if t.drafts %}<div class="meter"><i style="width:{{100*t.fits/t.drafts}}%"></i></div>{% endif %}
+<h3>Sentence lengths</h3><div class="plot">
+{% for r in data.lengths %}<div class="col" title="{{r.frequency}} sentences of {{r.length}} words"><b>{{r.frequency}}</b><i style="height:{{r.frequency*72/(data.lengths|map(attribute='frequency')|max)}}px"></i>{{r.length}}</div>{% else %}Publish a draft to see its distribution.{% endfor %}</div><small>Words per sentence, with count above each bar</small></article>
+<article><h2>Frequent openings</h2><p>From each draft’s top 30 opening words.</p>
+{% for r in data.openings %}<div class="rank"><span>{{r.label}}</span><div class="meter"><i style="width:{{r.uses*100/data.openings[0].uses}}%"></i></div><b>{{r.uses}}</b></div>{% else %}No published openings yet.{% endfor %}</article></div>
+<h2>Publication history</h2><div class="scroll"><table><thead><tr><th>Published (UTC)</th><th>Trigger</th><th>New drafts</th><th>All drafts</th></tr></thead>
+<tbody>{% for r in data.runs %}<tr><td>{{r.published[:19]|replace('T',' ')}}</td><td>{{ 'Timer' if r.source=='timer' else 'Manual' }}</td><td>{{r.additions}}</td><td>{{r.drafts}}</td></tr>
+{% else %}<tr><td colspan="4">No editions yet. Compare a label and publish your first edition.</td></tr>{% endfor %}</tbody></table></div>
+<p><a href="/edition">View data (JSON) ↗</a> &nbsp; {{data.bytes}} bytes in the current edition</p>
+</section>{% endblock %}
